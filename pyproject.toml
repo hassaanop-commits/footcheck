@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "footcheck"
+version = "0.1.0"
+description = "Check tables extracted from PDFs, OCR or LLMs against their own totals: find the structure, flag broken cells, suggest the likely original value."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Muhammad Hassaan" }]
+keywords = ["pdf", "table-extraction", "ocr", "document-ai", "llm", "financial-statements", "data-quality", "validation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Text Processing",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Intended Audience :: Science/Research",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+footcheck = "footcheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hassaanop-commits/footcheck"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/footcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
